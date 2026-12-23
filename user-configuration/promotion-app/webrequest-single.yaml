@@ -587,13 +587,14 @@ spec:
             let hasOpenPRForKey = len(gatedEnvsWithOpenPR) > 0;
             // On the lowest (first in spec order) gated env with an open PR, every *other*
             // proposed commit status must be success before opening the change record —
-            // excluding the two change-management gates this flow itself drives.
+            // excluding the two change-management gates this flow itself drives, plus
+            // github-required-checks (bypassed: it need not be success to open the record).
             let lowestOpenGatedEnvStatus = hasOpenPRForKey
               ? find(statusEnvs, { #.Branch == gatedEnvsWithOpenPR[0].Branch })
               : nil;
             let otherProposedChecksSuccess = lowestOpenGatedEnvStatus != nil && all(
               filter(lowestOpenGatedEnvStatus.Proposed.CommitStatuses ?? [], {
-                !(#.Key in ["change-management-open", "change-management-approval"])
+                !(#.Key in ["change-management-open", "change-management-approval", "github-required-checks"])
               }),
               { string(#.Phase) == "success" }
             );
