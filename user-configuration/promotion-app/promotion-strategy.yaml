@@ -11,6 +11,8 @@ spec:
     name: active-checks-dscs
   activeCommitStatuses:
   - key: argocd-health
+  proposedCommitStatuses:
+  - key: github-required-checks
   environments:
   - branch: environments/development
     autoMerge: false
